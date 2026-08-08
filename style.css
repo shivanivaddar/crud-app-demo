@@ -1,0 +1,396 @@
+:root{
+    --navy:#152238;
+    --navy-deep:#0e1928;
+    --paper:#f4ecd8;
+    --paper-dim:#e9dfc4;
+    --ink:#2b2620;
+    --ink-soft:#6b6252;
+    --brass:#c69a44;
+    --brass-bright:#e0b566;
+    --green:#4f7a5c;
+    --green-bg:#e4ede4;
+    --red:#a3453a;
+    --red-bg:#f3e2df;
+    --rule: rgba(43,38,32,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(198,154,68,0.10), transparent 45%),
+      var(--navy);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    min-height:100vh;
+  }
+  ::selection{ background:var(--brass); color:var(--navy-deep); }
+
+  /* ---------- Header / Hero ---------- */
+  .drawer-header{
+    padding:52px 24px 36px;
+    text-align:center;
+    position:relative;
+    border-bottom:1px solid rgba(198,154,68,0.35);
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.15), transparent 60%);
+  }
+  .drawer-header .eyebrow{
+    font-family:'Courier Prime', monospace;
+    letter-spacing:0.35em;
+    font-size:11px;
+    color:var(--brass-bright);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .drawer-header h1{
+    font-family:'Special Elite', 'Courier Prime', monospace;
+    color:var(--paper);
+    font-size:clamp(32px,5vw,52px);
+    margin:0 0 10px;
+    letter-spacing:0.02em;
+  }
+  .drawer-header p{
+    color:rgba(244,236,216,0.65);
+    font-size:15px;
+    max-width:540px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+  .drawer-tabs{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .drawer-tabs .tab{
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--paper-dim);
+    background:rgba(244,236,216,0.06);
+    border:1px solid rgba(198,154,68,0.4);
+    padding:6px 12px;
+    border-radius:2px 2px 0 0;
+  }
+
+  /* ---------- Main layout ---------- */
+  .catalog{
+    max-width:1040px;
+    margin:0 auto;
+    padding:40px 24px 80px;
+  }
+
+  .toolbar{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+  }
+  .search-box{
+    position:relative;
+    flex:1;
+    min-width:220px;
+  }
+  .search-box input{
+    width:100%;
+    font-family:'Courier Prime', monospace;
+    font-size:14px;
+    padding:12px 14px 12px 34px;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    background:var(--paper);
+    color:var(--ink);
+    outline:none;
+  }
+  .search-box input:focus{ border-color:var(--brass); box-shadow:0 0 0 3px rgba(198,154,68,0.18); }
+  .search-box::before{
+    content:"⌕";
+    position:absolute;
+    left:12px; top:50%; transform:translateY(-50%);
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+  .new-entry-btn{
+    font-family:'Courier Prime', monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.04em;
+    background:var(--brass);
+    color:var(--navy-deep);
+    border:none;
+    padding:12px 20px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+    white-space:nowrap;
+  }
+  .new-entry-btn:hover{ background:var(--brass-bright); }
+  .new-entry-btn:active{ transform:translateY(1px); }
+
+  .count-line{
+    font-family:'Courier Prime', monospace;
+    font-size:12px;
+    color:rgba(244,236,216,0.55);
+    margin:0 0 18px 2px;
+    letter-spacing:0.03em;
+  }
+
+  /* ---------- Card grid ---------- */
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:16px;
+  }
+  .rec-card{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:18px 18px 16px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 8px 18px -12px rgba(0,0,0,0.5);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .rec-card:hover{ transform:translateY(-2px); box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 14px 24px -12px rgba(0,0,0,0.55); }
+  .rec-card::before{
+    content:"";
+    position:absolute;
+    top:0; left:22px;
+    width:34px; height:10px;
+    background:var(--brass);
+    border-radius:0 0 3px 3px;
+    opacity:0.85;
+  }
+  .rec-id{
+    font-family:'Courier Prime', monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  .rec-name{
+    font-family:'Special Elite', monospace;
+    font-size:19px;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .rec-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13.5px;
+    padding:5px 0;
+    border-top:1px dashed var(--rule);
+    color:var(--ink);
+  }
+  .rec-row:first-of-type{ border-top:1px dashed var(--rule); margin-top:2px; }
+  .rec-row span:first-child{ color:var(--ink-soft); font-family:'Courier Prime', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; align-self:center;}
+  .rec-row span:last-child{ text-align:right; }
+  .grade-pill{
+    display:inline-block;
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    font-weight:700;
+    padding:2px 8px;
+    border-radius:10px;
+    background:var(--green-bg);
+    color:var(--green);
+  }
+  .rec-actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid var(--rule);
+  }
+  .rec-actions button{
+    flex:1;
+    font-family:'Courier Prime', monospace;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    padding:8px 6px;
+    border-radius:2px;
+    border:1px solid var(--rule);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .12s ease, color .12s ease;
+  }
+  .rec-actions .edit-btn:hover{ background:var(--navy); color:var(--paper); border-color:var(--navy); }
+  .rec-actions .del-btn:hover{ background:var(--red); color:var(--paper); border-color:var(--red); }
+
+  /* ---------- Empty state ---------- */
+  .empty-state{
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 20px;
+    color:rgba(244,236,216,0.55);
+    font-family:'Courier Prime', monospace;
+    font-size:13px;
+    border:1px dashed rgba(244,236,216,0.25);
+    border-radius:4px;
+  }
+  .empty-state strong{ display:block; color:var(--paper); font-family:'Special Elite', monospace; font-size:17px; margin-bottom:8px; }
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(14,25,40,0.72);
+    backdrop-filter:blur(2px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+  }
+  .overlay.show{ display:flex; }
+  .modal{
+    background:var(--paper);
+    width:100%; max-width:420px;
+    border-radius:4px;
+    padding:28px 26px 24px;
+    position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+    border-top:4px solid var(--brass);
+  }
+  .modal h2{
+    font-family:'Special Elite', monospace;
+    font-size:20px;
+    margin:0 0 4px;
+  }
+  .modal .sub{
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-bottom:20px;
+    letter-spacing:0.03em;
+  }
+  .field{ margin-bottom:14px; }
+  .field label{
+    display:block;
+    font-family:'Courier Prime', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+  }
+  .field input, .field select{
+    width:100%;
+    padding:10px 11px;
+    font-family:'Source Serif 4', serif;
+    font-size:14.5px;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    background:#fff;
+    color:var(--ink);
+    outline:none;
+  }
+  .field input:focus, .field select:focus{ border-color:var(--brass); box-shadow:0 0 0 3px rgba(198,154,68,0.18); }
+  .field .err{
+    font-family:'Courier Prime', monospace;
+    font-size:11px;
+    color:var(--red);
+    margin-top:4px;
+    display:none;
+  }
+  .field.invalid input{ border-color:var(--red); }
+  .field.invalid .err{ display:block; }
+
+  .modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+  }
+  .modal-actions button{
+    font-family:'Courier Prime', monospace;
+    font-size:13px;
+    font-weight:700;
+    padding:11px 14px;
+    border-radius:3px;
+    cursor:pointer;
+    border:none;
+  }
+  .save-btn{ background:var(--navy); color:var(--paper); flex:1; }
+  .save-btn:hover{ background:var(--navy-deep); }
+  .cancel-btn{ background:transparent; color:var(--ink-soft); border:1px solid var(--rule) !important; }
+  .cancel-btn:hover{ background:var(--paper-dim); }
+
+  /* ---------- Confirm delete ---------- */
+  .confirm-box{ max-width:360px; text-align:center; border-top-color:var(--red); }
+  .confirm-box .icon{ font-size:28px; margin-bottom:10px; }
+  .confirm-box h2{ font-size:18px; }
+  .confirm-actions{ display:flex; gap:10px; margin-top:20px; }
+  .confirm-actions button{ flex:1; }
+  .confirm-delete{ background:var(--red); color:var(--paper); }
+  .confirm-delete:hover{ background:#8a3a30; }
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;
+    bottom:26px; left:50%;
+    transform:translate(-50%, 20px);
+    background:var(--navy-deep);
+    color:var(--paper);
+    font-family:'Courier Prime', monospace;
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:3px;
+    border-left:3px solid var(--brass);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ---------- Workflow strip ---------- */
+  .workflow{
+    max-width:1040px;
+    margin:0 auto 10px;
+    padding:0 24px;
+  }
+  .workflow-inner{
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    background:rgba(244,236,216,0.04);
+    border:1px solid rgba(198,154,68,0.28);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .wf-step{
+    flex:1;
+    min-width:150px;
+    padding:16px 16px;
+    border-right:1px dashed rgba(198,154,68,0.28);
+    position:relative;
+  }
+  .wf-step:last-child{ border-right:none; }
+  .wf-step .num{
+    font-family:'Courier Prime', monospace;
+    font-size:10px;
+    color:var(--brass-bright);
+    letter-spacing:0.1em;
+  }
+  .wf-step h3{
+    font-family:'Special Elite', monospace;
+    font-size:14px;
+    color:var(--paper);
+    margin:6px 0 4px;
+  }
+  .wf-step p{
+    font-size:12px;
+    color:rgba(244,236,216,0.6);
+    margin:0;
+    line-height:1.5;
+    font-family:'Courier Prime', monospace;
+  }
+
+  @media (max-width:640px){
+    .toolbar{ flex-direction:column; align-items:stretch; }
+    .new-entry-btn{ width:100%; }
+  }

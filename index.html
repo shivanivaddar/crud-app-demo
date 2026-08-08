@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Ledger — Student Records CRUD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="drawer-header">
+    <div class="eyebrow">Records Office — Card Catalog System</div>
+    <h1>The Ledger</h1>
+    <p>A working CRUD demo: every entry below lives only in this browser tab's memory — add, read, edit, and delete real records to see each operation fire.</p>
+    <div class="drawer-tabs">
+      <div class="tab">A–D</div>
+      <div class="tab">E–H</div>
+      <div class="tab">I–M</div>
+      <div class="tab">N–S</div>
+      <div class="tab">T–Z</div>
+    </div>
+  </header>
+
+  <section class="workflow">
+    <div class="workflow-inner">
+      <div class="wf-step"><div class="num">01</div><h3>CREATE</h3><p>"New Entry" opens a blank card → validated form data is pushed into the in‑memory array → grid re‑renders.</p></div>
+      <div class="wf-step"><div class="num">02</div><h3>READ</h3><p>On load, and after every change, the array is filtered by the search box and mapped into card markup.</p></div>
+      <div class="wf-step"><div class="num">03</div><h3>UPDATE</h3><p>"Edit" opens the same form pre‑filled → on save, the matching record is found by ID and overwritten in place.</p></div>
+      <div class="wf-step"><div class="num">04</div><h3>DELETE</h3><p>"Delete" asks for confirmation, then splices the record out of the array by ID and re‑renders.</p></div>
+    </div>
+  </section>
+
+  <main class="catalog">
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by name, course, or email…">
+      </div>
+      <button class="new-entry-btn" id="newEntryBtn">+ New Entry</button>
+    </div>
+    <p class="count-line" id="countLine"></p>
+    <div class="card-grid" id="cardGrid"></div>
+  </main>
+
+  <!-- Create / Edit Modal -->
+  <div class="overlay" id="formOverlay">
+    <div class="modal">
+      <h2 id="formTitle">New Record</h2>
+      <div class="sub" id="formSub">Fill in the card below</div>
+      <form id="recForm">
+        <div class="field" id="f-name">
+          <label for="in-name">Full name</label>
+          <input type="text" id="in-name" placeholder="e.g. Ananya Rao" autocomplete="off">
+          <div class="err">Enter a name (letters and spaces only).</div>
+        </div>
+        <div class="field" id="f-course">
+          <label for="in-course">Course</label>
+          <input type="text" id="in-course" placeholder="e.g. B.Tech CSE" autocomplete="off">
+          <div class="err">Enter a course.</div>
+        </div>
+        <div class="field" id="f-email">
+          <label for="in-email">Email</label>
+          <input type="email" id="in-email" placeholder="name@college.edu" autocomplete="off">
+          <div class="err">Enter a valid email address.</div>
+        </div>
+        <div class="field" id="f-grade">
+          <label for="in-grade">Grade</label>
+          <select id="in-grade">
+            <option>A+</option><option>A</option><option>B+</option><option>B</option><option>C</option><option>In Progress</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="save-btn" id="saveBtn">Save entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="overlay" id="confirmOverlay">
+    <div class="modal confirm-box">
+      <div class="icon">🗂️</div>
+      <h2>Remove this record?</h2>
+      <div class="sub" id="confirmName">This can't be undone.</div>
+      <div class="confirm-actions">
+        <button type="button" class="cancel-btn" id="confirmCancel">Keep it</button>
+        <button type="button" class="confirm-delete" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
